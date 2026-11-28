@@ -1,12 +1,11 @@
+{ lib, ... }:
 {
-  # Dependency
-  plugins.web-devicons.enable = true;
   plugins.lualine = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
       options = {
-        component_separators = " ";
-        section_separators = {
+        component_separators = lib.mkDefault " ";
+        section_separators = lib.mkDefault {
           left = "";
           right = "";
         };

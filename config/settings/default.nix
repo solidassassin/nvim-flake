@@ -4,5 +4,6 @@
     ./keys.nix
     ./colorscheme.nix
     ./lsp-servers.nix
+    ./packages.nix
   ];
 }

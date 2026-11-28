@@ -1,17 +1,16 @@
+{ lib, ... }:
 {
-  plugins.friendly-snippets.enable = true;
-  plugins.blink-pairs.enable = true;
   plugins.blink-cmp = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
       completion = {
         documentation = {
-          auto_show = true;
+          auto_show = lib.mkDefault true;
         };
       };
       keymap = {
-        preset = "enter";
-        "<Tab>" = [
+        preset = lib.mkDefault "enter";
+        "<Tab>" = lib.mkDefault [
           {
             __raw = ''
               function(cmp)
@@ -24,7 +23,7 @@
           "select_next"
           "fallback"
         ];
-        "<S-Tab>" = [
+        "<S-Tab>" = lib.mkDefault [
           "select_prev"
           "fallback"
         ];

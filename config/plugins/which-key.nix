@@ -1,9 +1,10 @@
+{ lib, ... }:
 {
   plugins.which-key = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
-      preset = "modern";
-      delay = 200;
+      preset = lib.mkDefault "modern";
+      delay = lib.mkDefault 200;
       icons.group = "";
     };
   };

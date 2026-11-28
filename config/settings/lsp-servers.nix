@@ -1,28 +1,28 @@
-{ pkgs, lib, ... }:
+{ lib, ... }:
 {
   lsp = {
     servers = {
-      gopls.enable = true;
-      rust_analyzer.enable = true;
-      zls.enable = true;
-      tofu_ls.enable = true;
-      helm_ls.enable = true;
-      bashls.enable = true;
-      basedpyright.enable = true;
-      ruff.enable = true;
+      gopls.enable = lib.mkDefault true;
+      rust_analyzer.enable = lib.mkDefault true;
+      zls.enable = lib.mkDefault true;
+      tofu_ls.enable = lib.mkDefault true;
+      helm_ls.enable = lib.mkDefault true;
+      bashls.enable = lib.mkDefault true;
+      basedpyright.enable = lib.mkDefault true;
+      ruff.enable = lib.mkDefault true;
       nixd = {
-        enable = true;
+        enable = lib.mkDefault true;
         config = {
           formatting = {
-            command = [ "nixfmt" ];
+            command = lib.mkDefault [ "nixfmt" ];
           };
         };
       };
-      marksman.enable = true;
-      yamlls.enable = true;
-      jsonls.enable = true;
-      gitlab_ci_ls.enable = true;
-      docker_language_server.enable = true;
+      marksman.enable = lib.mkDefault true;
+      yamlls.enable = lib.mkDefault true;
+      jsonls.enable = lib.mkDefault true;
+      gitlab_ci_ls.enable = lib.mkDefault true;
+      docker_language_server.enable = lib.mkDefault true;
     };
 
     keymaps = [
@@ -58,8 +58,4 @@
       }
     ];
   };
-
-  extraPackages = with pkgs; [
-    nixfmt
-  ];
 }

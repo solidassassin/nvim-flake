@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  opts = {
+  opts = lib.mapAttrs (_: lib.mkDefault) {
     number = true;
     relativenumber = true;
     ignorecase = true;
@@ -18,8 +18,8 @@
   };
 
   filetype.extension = {
-    tpl = "helm";
-    yaml = lib.nixvim.mkRaw ''
+    tpl = lib.mkDefault "helm";
+    yaml = lib.mkDefault (lib.nixvim.mkRaw ''
       function(path, bufnr)
         if path:match('/templates/') then
           local chart_root = vim.fs.find('Chart.yaml', {
@@ -35,6 +35,6 @@
 
         return 'yaml'
       end
-    '';
+    '');
   };
 }

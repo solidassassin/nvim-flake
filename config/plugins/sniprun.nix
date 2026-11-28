@@ -1,5 +1,6 @@
+{ lib, ... }:
 {
   plugins.sniprun = {
-    enable = true;
+    enable = lib.mkDefault true;
   };
 }

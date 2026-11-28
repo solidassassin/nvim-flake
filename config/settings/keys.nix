@@ -1,10 +1,10 @@
+{ config, lib, ... }:
 {
-  globals = {
+  globals = lib.mapAttrs (_: lib.mkDefault) {
     mapleader = " ";
   };
 
-  # These are keymaps which do not need any plugins or LSPs
-  # Keymaps which are dependent on them are placed in the plugin configurations
+  # There are also keymaps located in `lsp-servers.nix` for LSP specifically
   keymaps = [
     # Some alternative keymaps
     {
@@ -124,6 +124,126 @@
         desc = "Indent left";
         silent = true;
       };
+    }
+  ]
+  # Barbar
+  ++ lib.optionals config.plugins.barbar.enable (
+    map (n: {
+      mode = "n";
+      key = "<C-${toString n}>";
+      action = "<Cmd>BufferGoto ${toString n}<CR>";
+      options.desc = "Go to tab ${toString n}";
+    }) (lib.range 1 9)
+  )
+  ++ lib.optionals config.plugins.barbar.enable [
+    {
+      mode = "n";
+      key = "<C-c>";
+      action = "<Cmd>BufferClose<CR>";
+      options.desc = "Close current tab";
+    }
+  ]
+  # Flash
+  ++ lib.optionals config.plugins.flash.enable [
+    {
+      mode = [
+        "n"
+        "x"
+        "o"
+      ];
+      key = "f";
+      action = lib.nixvim.mkRaw "function() require('flash').jump() end";
+      options.desc = "Jump around with Flash";
+    }
+  ]
+  # Gitsigns
+  ++ lib.optionals config.plugins.gitsigns.enable [
+    {
+      mode = "n";
+      key = "<leader>b";
+      action = "<cmd>Gitsigns blame<CR>";
+      options.desc = "Show Git blame";
+    }
+    {
+      mode = "n";
+      key = "<leader>t";
+      action = "<cmd>Gitsigns diffthis<CR>";
+      options.desc = "Show Git diff";
+    }
+  ]
+  # Grug Far
+  ++ lib.optionals config.plugins.grug-far.enable [
+    {
+      mode = "n";
+      key = "<leader>r";
+      action = lib.nixvim.mkRaw "function() require('grug-far').open({ prefills = { paths = vim.fn.expand('%') } }) end";
+      options = {
+        desc = "Find and replace in current file";
+        silent = true;
+      };
+    }
+    {
+      mode = "n";
+      key = "<leader>R";
+      action = lib.nixvim.mkRaw "function() require('grug-far').open() end";
+      options = {
+        desc = "Find and replace";
+        silent = true;
+      };
+    }
+    {
+      mode = "v";
+      key = "<leader>r";
+      action = lib.nixvim.mkRaw "function() require('grug-far').with_visual_selection({ prefills = { paths = vim.fn.expand('%') } }) end";
+      options = {
+        desc = "Replace selection in current file";
+        silent = true;
+      };
+    }
+    {
+      mode = "v";
+      key = "<leader>R";
+      action = lib.nixvim.mkRaw "function() require('grug-far').with_visual_selection() end";
+      options = {
+        desc = "Replace selection";
+        silent = true;
+      };
+    }
+  ]
+  # Snacks
+  ++ lib.optionals config.plugins.snacks.enable [
+    {
+      mode = "n";
+      key = "<C-p>";
+      action = lib.nixvim.mkRaw "function() Snacks.picker() end";
+      options.desc = "Open the Snacks picker menu";
+    }
+    {
+      mode = [
+        "n"
+        "t"
+      ];
+      key = "<C-t>";
+      action = lib.nixvim.mkRaw "function() Snacks.terminal.toggle() end";
+      options.desc = "Toggle terminal";
+    }
+    {
+      mode = "n";
+      key = "<leader>s";
+      action = lib.nixvim.mkRaw "function() Snacks.picker.lines() end";
+      options.desc = "Search within the current file";
+    }
+    {
+      mode = "n";
+      key = "<leader>S";
+      action = lib.nixvim.mkRaw "function() Snacks.picker.grep() end";
+      options.desc = "Search within the entire project";
+    }
+    {
+      mode = "n";
+      key = "<C-e>";
+      action = lib.nixvim.mkRaw "function() Snacks.picker.explorer() end";
+      options.desc = "Toggle file explorer";
     }
   ];
 }

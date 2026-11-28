@@ -1,5 +1,6 @@
+{ lib, ... }:
 {
   plugins.distant = {
-    enable = true;
+    enable = lib.mkDefault true;
   };
 }

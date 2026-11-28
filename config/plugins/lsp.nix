@@ -1,5 +1,6 @@
+{ lib, ... }:
 {
   plugins.lsp = {
-    enable = true;
+    enable = lib.mkDefault true;
   };
 }

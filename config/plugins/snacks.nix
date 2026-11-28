@@ -1,11 +1,11 @@
-{ pkgs, lib, ... }:
+{ lib, ... }:
 {
   plugins.snacks = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
       explorer = {
         enabled = true;
-        replace_netrw = true;
+        replace_netrw = lib.mkDefault true;
       };
       input.enabled = true;
       select.enabled = true;
@@ -20,7 +20,7 @@
       };
       dashboard = {
         enabled = true;
-        sections = [
+        sections = lib.mkDefault [
           { section = "header"; }
           {
             icon = " ";
@@ -50,44 +50,4 @@
       indent.enabled = true;
     };
   };
-
-  keymaps = [
-    {
-      mode = "n";
-      key = "<C-p>";
-      action = lib.nixvim.mkRaw "function() Snacks.picker() end";
-      options.desc = "Open the Snacks picker menu";
-    }
-    {
-      mode = [
-        "n"
-        "t"
-      ];
-      key = "<C-t>";
-      action = lib.nixvim.mkRaw "function() Snacks.terminal.toggle() end";
-      options.desc = "Toggle terminal";
-    }
-    {
-      mode = "n";
-      key = "<leader>s";
-      action = lib.nixvim.mkRaw "function() Snacks.picker.lines() end";
-      options.desc = "Search within the current file";
-    }
-    {
-      mode = "n";
-      key = "<leader>S";
-      action = lib.nixvim.mkRaw "function() Snacks.picker.grep() end";
-      options.desc = "Search within the entire project";
-    }
-    {
-      mode = "n";
-      key = "<C-e>";
-      action = lib.nixvim.mkRaw "function() Snacks.picker.explorer() end";
-      options.desc = "Toggle file explorer";
-    }
-  ];
-
-  extraPackages = [
-    pkgs.fd
-  ];
 }

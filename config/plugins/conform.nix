@@ -1,13 +1,9 @@
-{ pkgs, ... }:
+{ lib, ... }:
 {
   plugins.conform-nvim = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
-      formatters_by_ft.markdown = [ "prettier" ];
+      formatters_by_ft.markdown = lib.mkDefault [ "prettier" ];
     };
   };
-
-  extraPackages = with pkgs; [
-    prettier
-  ];
 }

@@ -3,6 +3,7 @@
     ./barbar.nix
     ./blink.nix
     ./conform.nix
+    ./dependencies.nix
     ./distant.nix
     ./flash.nix
     ./gitsigns.nix

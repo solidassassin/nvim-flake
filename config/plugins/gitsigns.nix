@@ -1,23 +1,9 @@
+{ lib, ... }:
 {
   plugins.gitsigns = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
-      current_line_blame = true;
+      current_line_blame = lib.mkDefault true;
     };
   };
-
-  keymaps = [
-    {
-      mode = "n";
-      key = "<leader>b";
-      action = "<cmd>Gitsigns blame<CR>";
-      options.desc = "Show Git blame";
-    }
-    {
-      mode = "n";
-      key = "<leader>t";
-      action = "<cmd>Gitsigns diffthis<CR>";
-      options.desc = "Show Git diff";
-    }
-  ];
 }

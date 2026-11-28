@@ -1,9 +1,8 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
-  plugins.ts-comments.enable = true;
   plugins.treesitter = {
-    enable = true;
-    grammarPackages = pkgs.vimPlugins.nvim-treesitter.allGrammars;
+    enable = lib.mkDefault true;
+    grammarPackages = lib.mkDefault pkgs.vimPlugins.nvim-treesitter.allGrammars;
     settings = {
       highlight.enable = true;
       indent.enable = true;

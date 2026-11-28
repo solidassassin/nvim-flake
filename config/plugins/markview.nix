@@ -1,8 +1,7 @@
+{ lib, ... }:
 {
-  # Dependency
-  plugins.web-devicons.enable = true;
   plugins.markview = {
-    enable = true;
+    enable = lib.mkDefault true;
     settings = {
       preview.icon_provider = "devicons";
     };

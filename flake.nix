@@ -3,19 +3,22 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    nixvim.url = "github:nix-community/nixvim";
     flake-parts.url = "github:hercules-ci/flake-parts";
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
     { nixvim, flake-parts, ... }@inputs:
     let
+      allowUnfreePlugins = pkg: builtins.elem (inputs.nixpkgs.lib.getName pkg) [
+        "barbar.nvim"
+      ];
       mkModule = nixvimModule: {
         imports = [ nixvimModule ];
-        programs.nixvim.imports = [ ./config ];
+        programs.nixvim = {
+          imports = [ ./config ];
+          nixpkgs.config.allowUnfreePredicate = allowUnfreePlugins;
+        };
       };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
@@ -38,11 +41,7 @@
           pkgs = import inputs.nixpkgs {
             inherit system;
             config = {
-              allowUnfreePredicate =
-                pkg:
-                builtins.elem (inputs.nixpkgs.lib.getName pkg) [
-                  "barbar.nvim"
-                ];
+              allowUnfreePredicate = allowUnfreePlugins;
             };
           };
           nixvimLib = nixvim.lib.${system};
